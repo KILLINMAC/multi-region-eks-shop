@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shop-mumbai
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/KILLINMAC/skullt-shop-multiregion.git
+    targetRevision: master
+    path: kubernetes-files
+  destination:
+    name: in-cluster
+    namespace: prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
