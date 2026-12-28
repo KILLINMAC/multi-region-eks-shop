@@ -1,4 +1,4 @@
-def repoUrl = "https://github.com/KILLINMAC/skullt-shop-multiregion.git"
+def repoUrl = "https://github.com/KILLINMAC/multi-region-eks-shop.git"
 
 def pipelineFiles = [
     "adservice-jenkinsfile",

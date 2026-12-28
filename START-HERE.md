@@ -5,7 +5,7 @@ Do each step in order. Stop and ask for help if one fails.
 
 ## Part A: on your computer
 1. Install Git, AWS CLI and Terraform.
-2. Create an empty PUBLIC repo named `skullt-shop-multiregion` on GitHub (no README).
+2. Create an empty PUBLIC repo named `multi-region-eks-shop` on GitHub (no README).
 3. Open Git Bash in this folder and run:
 
        git config --global user.name "KILLINMAC"
@@ -13,7 +13,7 @@ Do each step in order. Stop and ask for help if one fails.
        git init -b master
        git add .
        git commit -m "Initial commit"
-       git remote add origin https://github.com/KILLINMAC/skullt-shop-multiregion.git
+       git remote add origin https://github.com/KILLINMAC/multi-region-eks-shop.git
        git push -u origin master
 
 4. Run `aws configure` (region: ap-south-1), then `aws sts get-caller-identity`.
@@ -40,7 +40,7 @@ Do each step in order. Stop and ask for help if one fails.
 9. Manage Jenkins > Credentials > Global > Add: kind `Secret text`,
    ID `git-tokan`, secret = a GitHub token with Contents read and write access.
 10. Create each job as `Pipeline script from SCM`, repo
-    https://github.com/KILLINMAC/skullt-shop-multiregion.git, branch `*/master`.
+    https://github.com/KILLINMAC/multi-region-eks-shop.git, branch `*/master`.
     - `ecr-terraform/ecr-jenkinfile` (ACTION = apply)
     - `eks-ap-south-1/eks-jenkinsfile` (ACTION = apply)
     - `jenkinsfiles/<service>-jenkinsfile`, all 11, ONE AT A TIME
@@ -48,8 +48,8 @@ Do each step in order. Stop and ask for help if one fails.
 ## Part C: second region (on the server)
 11. Run:
 
-        git clone https://github.com/KILLINMAC/skullt-shop-multiregion.git
-        cd skullt-shop-multiregion/us && terraform init && terraform apply
+        git clone https://github.com/KILLINMAC/multi-region-eks-shop.git
+        cd multi-region-eks-shop/us && terraform init && terraform apply
         cd ..
 
 ## Part D: Argo CD (on the server)
@@ -86,7 +86,7 @@ Do each step in order. Stop and ask for help if one fails.
 ## Part E: domain failover (on the server)
 17. Use the two EXTERNAL-IP addresses from step 16:
 
-        cd ~/skullt-shop-multiregion/dns
+        cd ~/multi-region-eks-shop/dns
         terraform init
         terraform apply -var="mumbai_lb=MUMBAI_ADDRESS" -var="virginia_lb=VIRGINIA_ADDRESS"
 
@@ -105,7 +105,7 @@ Do each step in order. Stop and ask for help if one fails.
 
 ## When finished (stops the charges)
 Run in this order:
-0. On the server: `cd ~/skullt-shop-multiregion/dns && terraform destroy` (enter the two addresses)
+0. On the server: `cd ~/multi-region-eks-shop/dns && terraform destroy` (enter the two addresses)
 1. `argocd app delete shop-mumbai` and `argocd app delete shop-virginia`
 2. `kubectl --context mumbai delete svc argocd-server -n argocd`
 3. On the server: `cd us && terraform destroy`

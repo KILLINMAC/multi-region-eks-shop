@@ -9,7 +9,7 @@ pipeline {
         }
         stage('Checkout from Git') {
             steps {
-                git branch: 'master', url: 'https://github.com/KILLINMAC/skullt-shop-multiregion.git'
+                git branch: 'master', url: 'https://github.com/KILLINMAC/multi-region-eks-shop.git'
             }
         }
         stage("Docker Image Build") {
@@ -41,7 +41,7 @@ pipeline {
         }
         stage('Update Deployment file') {
             environment {
-                GIT_REPO_NAME = "skullt-shop-multiregion"
+                GIT_REPO_NAME = "multi-region-eks-shop"
                 GIT_EMAIL = "awesomeonkill@gmail.com"
                 GIT_USER_NAME = "KILLINMAC"
                 IMAGE_NAME = "loadgenerator"

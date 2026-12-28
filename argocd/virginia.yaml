@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/KILLINMAC/skullt-shop-multiregion.git
+    repoURL: https://github.com/KILLINMAC/multi-region-eks-shop.git
     targetRevision: master
     path: kubernetes-files
   destination:
