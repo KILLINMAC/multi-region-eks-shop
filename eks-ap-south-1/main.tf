@@ -147,6 +147,7 @@ data "aws_security_group" "selected" {
 # ----------------------------
 resource "aws_eks_cluster" "eks" {
   name     = "project-eks"
+  version  = "1.36"
   role_arn = aws_iam_role.master.arn
 
   vpc_config {
